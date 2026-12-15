@@ -100,7 +100,7 @@ final class Cart_Validator {
 			return array();
 		}
 
-		$rule = Rules::for_product( $product );
+		$rule = Stock_Guard::effective_rule( $product );
 		if ( ! $rule->has_limits() ) {
 			return array();
 		}
@@ -165,8 +165,9 @@ final class Cart_Validator {
 	 *
 	 * The minimum and multiple are checked against what the cart will hold after the
 	 * add. They are not checked here when variations are combined (the shopper may
-	 * add several variations one by one) or for Store API requests, which raise a new
-	 * line to the minimum themselves; check_cart() covers both cases.
+	 * add several variations one by one). For Store API requests (block cart) they are
+	 * only checked when the "refuse" setting is on; by default WooCommerce raises a new
+	 * line to the minimum itself. check_cart() covers every case at checkout.
 	 *
 	 * @param bool      $passed       Whether validation passed so far.
 	 * @param int       $product_id   Product id.
@@ -189,7 +190,8 @@ final class Cart_Validator {
 		$in_cart  = isset( $groups[ $group ] ) ? $groups[ $group ]['qty'] : 0;
 		$is_store = function_exists( 'WC' ) && method_exists( WC(), 'is_store_api_request' ) && WC()->is_store_api_request();
 
-		$check_min = ! Quantity_Limits::is_combined( $product ) && ! $is_store;
+		$refuse    = 'refuse' === get_option( Rules::OPT_STORE_API_MIN, 'raise' );
+		$check_min = ! Quantity_Limits::is_combined( $product ) && ( ! $is_store || $refuse );
 		$messages  = self::violations( $product, $in_cart + (float) $quantity, $check_min );
 
 		if ( $messages ) {

@@ -1,0 +1,10 @@
+# Left out of `git archive` (bin/build-zip.sh) and GitHub source downloads, so the
+# release zip only holds what WordPress needs.
+/.github            export-ignore
+/bin                export-ignore
+/tests              export-ignore
+/.gitattributes     export-ignore
+/.gitignore         export-ignore
+/composer.json      export-ignore
+/composer.lock      export-ignore
+/phpcs.xml.dist     export-ignore

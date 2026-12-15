@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Min/Max Quantities for WooCommerce
  * Description:       Set minimum, maximum and "sell in multiples of" quantity rules per product, variation and category, plus store-wide order limits.
- * Version:           0.5.1
+ * Version:           0.6.0
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WCMMQ_VERSION', '0.5.1' );
+define( 'WCMMQ_VERSION', '0.6.0' );
 define( 'WCMMQ_FILE', __FILE__ );
 define( 'WCMMQ_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WCMMQ_URL', plugin_dir_url( __FILE__ ) );

@@ -49,6 +49,8 @@ final class Rules {
 	const OPT_ORDER_MIN_TOTAL = 'wcmmq_order_min_total';
 	const OPT_ORDER_MAX_TOTAL = 'wcmmq_order_max_total';
 	const OPT_SHOW_LOOP       = 'wcmmq_show_loop_notice';
+	const OPT_LOW_STOCK       = 'wcmmq_low_stock_mode';
+	const OPT_STORE_API_MIN   = 'wcmmq_store_api_below_min';
 
 	/** WooCommerce → Settings tab id. */
 	const SETTINGS_TAB = 'wcmmq';

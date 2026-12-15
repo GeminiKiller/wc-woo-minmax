@@ -18,6 +18,8 @@ $wcmmq_options = array(
 	'wcmmq_order_min_total',
 	'wcmmq_order_max_total',
 	'wcmmq_show_loop_notice',
+	'wcmmq_low_stock_mode',
+	'wcmmq_store_api_below_min',
 );
 foreach ( $wcmmq_options as $wcmmq_option ) {
 	delete_option( $wcmmq_option );

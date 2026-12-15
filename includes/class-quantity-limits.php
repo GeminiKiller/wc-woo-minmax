@@ -53,7 +53,7 @@ final class Quantity_Limits {
 			return null;
 		}
 
-		$rule = Rules::for_product( $product );
+		$rule = Stock_Guard::effective_rule( $product );
 		if ( ! $rule->has_limits() ) {
 			return null;
 		}
@@ -152,7 +152,7 @@ final class Quantity_Limits {
 	 * @return string Escaped HTML, or '' when there is nothing to say.
 	 */
 	public static function notice_html( $product ) {
-		if ( ! $product instanceof \WC_Product || $product->is_sold_individually() ) {
+		if ( ! $product instanceof \WC_Product || $product->is_sold_individually() || Stock_Guard::is_short( $product ) ) {
 			return '';
 		}
 
@@ -218,6 +218,10 @@ final class Quantity_Limits {
 			return;
 		}
 		global $product;
+		if ( Stock_Guard::MODE_UNAVAILABLE === Stock_Guard::mode() && Stock_Guard::is_short( $product ) ) {
+			echo '<p class="wcmmq-notice wcmmq-loop-notice wcmmq-stock-short">' . esc_html( Stock_Guard::filter_availability_text( '', $product ) ) . '</p>';
+			return;
+		}
 		$html = self::card_notice_html( $product );
 		if ( '' !== $html ) {
 			echo '<p class="wcmmq-notice wcmmq-loop-notice">' . $html . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in notice_html().
