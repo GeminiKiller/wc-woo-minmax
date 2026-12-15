@@ -1,4 +1,5 @@
 tests/shots/
 node_modules/
 vendor/
+dist/
 *.zip

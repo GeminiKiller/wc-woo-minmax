@@ -99,6 +99,38 @@ final class Settings_Page extends \WC_Settings_Page {
 			),
 
 			array(
+				'title' => __( 'Behaviour', 'wc-minmax-qty' ),
+				'type'  => 'title',
+				'id'    => 'wcmmq_behaviour',
+			),
+			array(
+				'title'    => __( 'Stock below the minimum', 'wc-minmax-qty' ),
+				'id'       => Rules::OPT_LOW_STOCK,
+				'type'     => 'select',
+				'default'  => 'unavailable',
+				'options'  => array(
+					'unavailable'     => __( 'Show the product as unavailable', 'wc-minmax-qty' ),
+					'allow_remaining' => __( 'Let customers buy all the remaining stock', 'wc-minmax-qty' ),
+				),
+				'desc_tip' => __( 'When a product tracks stock, does not allow backorders, and has fewer left than its minimum quantity.', 'wc-minmax-qty' ),
+			),
+			array(
+				'title'    => __( 'Block cart: adding less than the minimum', 'wc-minmax-qty' ),
+				'id'       => Rules::OPT_STORE_API_MIN,
+				'type'     => 'select',
+				'default'  => 'raise',
+				'options'  => array(
+					'raise'  => __( 'Raise the quantity to the minimum (WooCommerce default)', 'wc-minmax-qty' ),
+					'refuse' => __( 'Refuse and show a message', 'wc-minmax-qty' ),
+				),
+				'desc_tip' => __( 'Only affects the block-based cart, checkout and product blocks. The classic shop always refuses.', 'wc-minmax-qty' ),
+			),
+			array(
+				'type' => 'sectionend',
+				'id'   => 'wcmmq_behaviour',
+			),
+
+			array(
 				'title' => __( 'Order rules', 'wc-minmax-qty' ),
 				'type'  => 'title',
 				'desc'  => __( 'Limits for the whole cart. Products marked "Exclude from order rules" are not counted. Leave empty for no limit.', 'wc-minmax-qty' ),

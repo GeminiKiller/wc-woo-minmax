@@ -2,7 +2,7 @@
 
 Set minimum, maximum and "sell in multiples of" quantity rules per product, per variation and per category, plus store-wide order limits.
 
-**Status: phases 1–5 of 8.** Rules are set in the admin and enforced on the product page, in the classic cart and checkout, and in the block cart and checkout.
+Rules are set in the admin (per product, in bulk, or by CSV) and enforced on the product page, product cards, the classic cart and checkout, and the block cart and checkout. Includes a Malay (ms_MY) translation.
 
 ## What shoppers see
 
@@ -10,7 +10,8 @@ Set minimum, maximum and "sell in multiples of" quantity rules per product, per 
 - **Product cards** (shop and category pages, `[products]`, and page-builder grids such as Elementor's Products widget that use WooCommerce's card template): the rule is shown under the price, and "Add to cart" adds the minimum quantity. Turn this off under WooCommerce → Settings → Min/Max → Display. For fully custom card templates (e.g. Elementor Pro Loop Grid), add the shortcode `[wcmmq_quantity_rule]` (optionally `id="123"`).
 - **Adding to cart:** a quantity that breaks a rule is refused with a message, e.g. *The minimum quantity for "Relx 2.5ML Transparent" is 100. You have 1.* Quantities already in the cart are counted.
 - **Classic cart:** changing a quantity to a value that breaks a rule is refused. Any remaining problem (e.g. a combined-variations minimum or an order total) is listed on the cart page, and the checkout page shows WooCommerce's "There are some issues with the items in your cart" until it is fixed.
-- **Block cart and checkout:** the quantity selector uses the same limits. A new line added below the minimum is raised to the minimum, which is WooCommerce's standard block behaviour. Problems are shown as cart errors, and the order cannot be placed.
+- **Block cart and checkout:** the quantity selector uses the same limits. By default a new line added below the minimum is raised to the minimum (WooCommerce's standard block behaviour); set *Block cart: adding less than the minimum* to *Refuse* to show an error instead. Problems are shown as cart errors, and the order cannot be placed.
+- **Stock below the minimum** (stock tracked, no backorders, e.g. 40 left with a minimum of 100): by default the product shows as unavailable with *Only 40 left, not enough for the minimum order of 100.* Set *Stock below the minimum* to let customers buy exactly the remaining stock instead. Products with zero stock stay WooCommerce's normal out of stock; "Combine variations" products are not affected.
 - **Combine variations:** the shopper can add, say, 4 Red and 6 Blue; the minimum and multiple are checked on the total at the cart.
 
 ## Requirements
@@ -28,6 +29,12 @@ Set minimum, maximum and "sell in multiples of" quantity rules per product, per 
 | Category | Products → Categories (add/edit form, plus a list column) | Min, max, multiples of |
 | Store default | WooCommerce → Settings → Min/Max | Min, max, multiples of |
 | Order | WooCommerce → Settings → Min/Max | Min/max items per order, min/max order total |
+| Many products at once | Products → All Products: **Qty rules** column, Quick Edit, Bulk Edit | Min, max, multiples of |
+| CSV | Products → Export / Import | *Minimum quantity*, *Maximum quantity*, *Sell in multiples of*, *Combine variations*, *Exclude from order rules* |
+
+- **Qty rules column:** shows the rule that applies. Values set on the product itself are in bold; hover a value to see where it comes from.
+- **Bulk Edit:** empty fields are left unchanged, and `0` removes a product's own value so it inherits again.
+- **CSV:** an empty cell means "no own value" (inherit), the same as export writes. Columns you don't map on import leave products unchanged.
 
 Empty fields mean no rule at that level.
 
@@ -96,18 +103,31 @@ When fields come from different levels they are made consistent: with a step, th
 - `tests/e2e-admin.js`: 24 Playwright checks covering the product, variation, category, settings and plugins screens.
 - `tests/e2e-shop.js`: 28 Playwright checks covering the product page, classic cart and checkout, combined variations, order total, and Store API (block cart/checkout).
 - `tests/e2e-cards.js`: 13 checks covering rule text on product cards, the shortcode and the Display setting.
+- `tests/smoke-features.php`: 18 checks covering stock below the minimum (both modes, backorders, zero stock) and CSV export/import.
+- `tests/e2e-bulk-stock.js`: 16 checks covering the Qty rules column, Quick Edit, Bulk Edit, stock messages on the storefront, and the block-cart refuse option.
 - `phpcs.xml.dist`: WordPress-Extra, WordPress-Docs and PHPCompatibilityWP (PHP 7.4+).
 
-## Roadmap
+## Translations
 
-| Phase | Scope |
-|---|---|
-| 3 ✅ | Product page quantity box (min/max/step attributes, variation switching) |
-| 4 ✅ | Classic cart and checkout validation |
-| 5 ✅ | Block cart/checkout via the Store API |
-| 6 | Edge cases (stock, sold individually, admin-created orders) |
-| 7 | REST API and CSV import/export |
-| 8 | Release packaging |
+`languages/wc-minmax-qty.pot` is the template, and `languages/wc-minmax-qty-ms_MY.po/.mo` is Malay. WordPress uses it when *Settings → General → Site Language* is Bahasa Melayu. After changing any text in the code, regenerate the template with `python3 bin/make-pot.py . languages/wc-minmax-qty.pot`. To add a language, translate the `.pot` with a tool such as Poedit, and save it as `languages/wc-minmax-qty-<locale>.po/.mo`.
+
+## Development and releases
+
+```bash
+composer install     # coding-standards tools
+composer lint        # PHPCS (WordPress-Extra, WordPress-Docs, PHPCompatibilityWP)
+bin/build-zip.sh     # dist/wc-minmax-qty-<version>.zip, ready to upload to WordPress
+```
+
+GitHub Actions checks PHP syntax (7.4, 8.1, 8.3) and coding standards on every pull request, and builds the zip as a downloadable artifact.
+
+To publish a release, set the version in `wc-minmax-qty.php` (both `Version:` and `WCMMQ_VERSION`), merge, then push a matching tag such as `v0.6.0`. The Release workflow attaches the zip to a GitHub release, and fails if the tag and the version differ.
+
+## Not covered
+
+- **Orders created or edited by staff in the admin:** they are not limited by the rules.
+- **"Combine variations" products:** no stock-below-minimum handling.
+- **The block-based product editor:** has no rule fields; use the classic editor, Quick or Bulk Edit, or CSV.
 
 ## License
 

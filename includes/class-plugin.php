@@ -27,15 +27,21 @@ final class Plugin {
 
 		require_once WCMMQ_PATH . 'includes/class-quantity-limits.php';
 		require_once WCMMQ_PATH . 'includes/class-cart-validator.php';
+		require_once WCMMQ_PATH . 'includes/class-stock-guard.php';
 		Quantity_Limits::init();
 		Cart_Validator::init();
+		Stock_Guard::init();
 
 		if ( is_admin() ) {
 			require_once WCMMQ_PATH . 'includes/admin/class-product-fields.php';
 			require_once WCMMQ_PATH . 'includes/admin/class-category-fields.php';
+			require_once WCMMQ_PATH . 'includes/admin/class-product-list.php';
+			require_once WCMMQ_PATH . 'includes/admin/class-csv.php';
 
 			Admin\Product_Fields::init();
 			Admin\Category_Fields::init();
+			Admin\Product_List::init();
+			Admin\Csv::init();
 
 			add_filter( 'woocommerce_get_settings_pages', array( __CLASS__, 'register_settings_page' ) );
 			add_filter( 'plugin_action_links_' . plugin_basename( WCMMQ_FILE ), array( __CLASS__, 'action_links' ) );

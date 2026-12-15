@@ -1,0 +1,416 @@
+# Copyright (C) 2026 GeminiKiller
+# This file is distributed under the MIT license.
+msgid ""
+msgstr ""
+"Project-Id-Version: Min/Max Quantities for WooCommerce\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-15T06:13:15+00:00\n"
+"X-Domain: wc-minmax-qty\n"
+
+#. Description of the plugin
+#: wc-minmax-qty.php
+msgid "Set minimum, maximum and \"sell in multiples of\" quantity rules per product, variation and category, plus store-wide order limits."
+msgstr ""
+
+#. Plugin Name of the plugin
+#: wc-minmax-qty.php
+msgid "Min/Max Quantities for WooCommerce"
+msgstr ""
+
+#: includes/admin/class-category-fields.php:43 includes/admin/class-csv.php:45 includes/admin/class-product-fields.php:96 includes/admin/class-product-fields.php:217 includes/admin/class-settings-page.php:52
+msgid "Minimum quantity"
+msgstr ""
+
+#: includes/admin/class-category-fields.php:44
+msgid "Smallest quantity of each product in this category a customer can buy."
+msgstr ""
+
+#: includes/admin/class-category-fields.php:47 includes/admin/class-csv.php:46 includes/admin/class-product-fields.php:109 includes/admin/class-product-fields.php:218 includes/admin/class-settings-page.php:61
+msgid "Maximum quantity"
+msgstr ""
+
+#: includes/admin/class-category-fields.php:48
+msgid "Largest quantity of each product in this category a customer can buy."
+msgstr ""
+
+#: includes/admin/class-category-fields.php:51 includes/admin/class-csv.php:47 includes/admin/class-product-fields.php:122 includes/admin/class-product-fields.php:219 includes/admin/class-settings-page.php:70
+msgid "Sell in multiples of"
+msgstr ""
+
+#: includes/admin/class-category-fields.php:52
+msgid "Products in this category can only be bought in multiples of this number."
+msgstr ""
+
+#: includes/admin/class-category-fields.php:67
+msgid "Leave empty for no category rule."
+msgstr ""
+
+#: includes/admin/class-category-fields.php:80 includes/admin/class-category-fields.php:168 includes/admin/class-csv.php:107 includes/admin/class-product-fields.php:89 includes/admin/class-product-list.php:148
+msgid "Quantity rules"
+msgstr ""
+
+#: includes/admin/class-category-fields.php:90
+msgid "Leave empty for no category rule. Product and variation rules override this."
+msgstr ""
+
+#: includes/admin/class-category-fields.php:154
+msgid "Quantity rules adjusted:"
+msgstr ""
+
+#. translators:%d: quantity
+#: includes/admin/class-category-fields.php:188 includes/admin/class-product-list.php:113
+#, php-format
+msgid "Min %d"
+msgstr ""
+
+#. translators:%d: quantity
+#: includes/admin/class-category-fields.php:192 includes/admin/class-product-list.php:115
+#, php-format
+msgid "Max %d"
+msgstr ""
+
+#. translators:%d: quantity
+#: includes/admin/class-category-fields.php:196
+#, php-format
+msgid "Multiples of %d"
+msgstr ""
+
+#: includes/admin/class-csv.php:48 includes/admin/class-product-fields.php:135
+msgid "Combine variations"
+msgstr ""
+
+#: includes/admin/class-csv.php:49 includes/admin/class-product-fields.php:146
+msgid "Exclude from order rules"
+msgstr ""
+
+#. translators:%d: inherited quantity
+#: includes/admin/class-product-fields.php:56
+#, php-format
+msgid "Inherited: %d"
+msgstr ""
+
+#: includes/admin/class-product-fields.php:58
+msgid "No limit"
+msgstr ""
+
+#: includes/admin/class-product-fields.php:90
+msgid "Leave a field empty to use the category rule or the store default."
+msgstr ""
+
+#: includes/admin/class-product-fields.php:102
+msgid "The smallest quantity of this product a customer can buy."
+msgstr ""
+
+#: includes/admin/class-product-fields.php:115
+msgid "The largest quantity of this product a customer can buy in one order."
+msgstr ""
+
+#: includes/admin/class-product-fields.php:128
+msgid "For example 6 means customers can buy 6, 12, 18 and so on."
+msgstr ""
+
+#: includes/admin/class-product-fields.php:139
+msgid "Count all variations together against the rules above, and ignore rules set on individual variations."
+msgstr ""
+
+#: includes/admin/class-product-fields.php:149
+msgid "Do not count this product towards the store-wide order item and total limits."
+msgstr ""
+
+#: includes/admin/class-product-fields.php:186
+msgid "Quantity rules:"
+msgstr ""
+
+#: includes/admin/class-product-fields.php:208
+msgid "Quantity rules: \"Combine variations\" is on for this product, so the product-level rules apply to all variations together."
+msgstr ""
+
+#. translators:1: variation id, 2: message
+#: includes/admin/class-product-fields.php:279
+#, php-format
+msgid "Quantity rules for variation #%1$d: %2$s"
+msgstr ""
+
+#: includes/admin/class-product-list.php:48 includes/admin/class-product-list.php:53
+msgid "Qty rules"
+msgstr ""
+
+#: includes/admin/class-product-list.php:85
+msgid "Per variation"
+msgstr ""
+
+#: includes/admin/class-product-list.php:99
+msgid "Variations combined"
+msgstr ""
+
+#. translators:%d: quantity
+#: includes/admin/class-product-list.php:117
+#, php-format
+msgid "×%d"
+msgstr ""
+
+#: includes/admin/class-product-list.php:120
+msgid "Set on this product"
+msgstr ""
+
+#: includes/admin/class-product-list.php:121
+msgid "From a category"
+msgstr ""
+
+#: includes/admin/class-product-list.php:122
+msgid "Store default"
+msgstr ""
+
+#: includes/admin/class-product-list.php:144
+msgid "Min qty"
+msgstr ""
+
+#: includes/admin/class-product-list.php:145
+msgid "Max qty"
+msgstr ""
+
+#: includes/admin/class-product-list.php:146
+msgid "Multiples of"
+msgstr ""
+
+#: includes/admin/class-product-list.php:164
+msgid "Inherit"
+msgstr ""
+
+#: includes/admin/class-product-list.php:171
+msgid "— No change —"
+msgstr ""
+
+#: includes/admin/class-product-list.php:172
+msgid "Enter 0 to remove a product's own value so it inherits from its category or the store default."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:24
+msgid "Min/Max"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:46
+msgid "Default product rules"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:48
+msgid "Applied to every product that has no rule of its own and no category rule. Leave empty for no limit."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:58
+msgid "Smallest quantity of each product a customer can buy."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:67
+msgid "Largest quantity of each product a customer can buy in one order."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:76
+msgid "Each product can only be bought in multiples of this number."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:84
+msgid "Display"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:89
+msgid "Show on product cards"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:93
+msgid "Show the rule (e.g. \"Minimum 100\") under the price on shop pages and product grids"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:94
+msgid "For custom product card templates (such as Elementor Pro Loop Grid), add the shortcode [wcmmq_quantity_rule] instead."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:102
+msgid "Behaviour"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:107
+msgid "Stock below the minimum"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:112
+msgid "Show the product as unavailable"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:113
+msgid "Let customers buy all the remaining stock"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:115
+msgid "When a product tracks stock, does not allow backorders, and has fewer left than its minimum quantity."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:118
+msgid "Block cart: adding less than the minimum"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:123
+msgid "Raise the quantity to the minimum (WooCommerce default)"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:124
+msgid "Refuse and show a message"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:126
+msgid "Only affects the block-based cart, checkout and product blocks. The classic shop always refuses."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:134
+msgid "Order rules"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:136
+msgid "Limits for the whole cart. Products marked \"Exclude from order rules\" are not counted. Leave empty for no limit."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:140
+msgid "Minimum items per order"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:148
+msgid "Maximum items per order"
+msgstr ""
+
+#. translators:%s: currency symbol
+#: includes/admin/class-settings-page.php:157
+#, php-format
+msgid "Minimum order total (%s)"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:163 includes/admin/class-settings-page.php:173
+msgid "Subtotal of counted products, before shipping."
+msgstr ""
+
+#. translators:%s: currency symbol
+#: includes/admin/class-settings-page.php:167
+#, php-format
+msgid "Maximum order total (%s)"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:205
+msgid "Default product rules:"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:211
+msgid "Order rules: the maximum items is lower than the minimum, so the maximum was removed."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:215
+msgid "Order rules: the maximum total is lower than the minimum, so the maximum was removed."
+msgstr ""
+
+#. translators:1: product name, 2: minimum, 3: quantity in cart
+#: includes/class-cart-validator.php:114
+#, php-format
+msgid "The minimum quantity for \"%1$s\" is %2$d. You have %3$d."
+msgstr ""
+
+#. translators:1: product name, 2: maximum, 3: quantity
+#: includes/class-cart-validator.php:123
+#, php-format
+msgid "The maximum quantity for \"%1$s\" is %2$d. You have %3$d."
+msgstr ""
+
+#. translators:1: product name, 2: multiple, 3: quantity
+#: includes/class-cart-validator.php:132
+#, php-format
+msgid "\"%1$s\" is sold in multiples of %2$d. You have %3$d."
+msgstr ""
+
+#. translators:1: minimum, 2: current
+#: includes/class-cart-validator.php:275
+#, php-format
+msgid "Your order must contain at least %1$d items. It has %2$d."
+msgstr ""
+
+#. translators:1: maximum, 2: current
+#: includes/class-cart-validator.php:279
+#, php-format
+msgid "Your order can contain at most %1$d items. It has %2$d."
+msgstr ""
+
+#. translators:1: minimum total, 2: current total
+#: includes/class-cart-validator.php:283
+#, php-format
+msgid "The minimum order amount is %1$s. Your cart comes to %2$s."
+msgstr ""
+
+#. translators:1: maximum total, 2: current total
+#: includes/class-cart-validator.php:287
+#, php-format
+msgid "The maximum order amount is %1$s. Your cart comes to %2$s."
+msgstr ""
+
+#: includes/class-plugin.php:74
+msgid "Settings"
+msgstr ""
+
+#: includes/class-plugin.php:83
+msgid "Min/Max Quantities for WooCommerce needs WooCommerce to be installed and active."
+msgstr ""
+
+#. translators:%d: quantity
+#: includes/class-quantity-limits.php:167
+#, php-format
+msgid "Minimum %d"
+msgstr ""
+
+#. translators:%d: quantity
+#: includes/class-quantity-limits.php:171
+#, php-format
+msgid "Maximum %d"
+msgstr ""
+
+#. translators:%d: quantity
+#: includes/class-quantity-limits.php:175
+#, php-format
+msgid "Sold in multiples of %d"
+msgstr ""
+
+#: includes/class-quantity-limits.php:183
+msgid "(all options combined)"
+msgstr ""
+
+#. translators:1: entered minimum, 2: step, 3: new minimum
+#: includes/class-rules.php:103
+#, php-format
+msgid "Minimum %1$d is not a multiple of %2$d, so it was changed to %3$d."
+msgstr ""
+
+#. translators:1: entered maximum, 2: step
+#: includes/class-rules.php:115
+#, php-format
+msgid "Maximum %1$d is smaller than the multiple %2$d, so it was removed."
+msgstr ""
+
+#. translators:1: entered maximum, 2: step, 3: new maximum
+#: includes/class-rules.php:121
+#, php-format
+msgid "Maximum %1$d is not a multiple of %2$d, so it was changed to %3$d."
+msgstr ""
+
+#. translators:1: maximum, 2: minimum
+#: includes/class-rules.php:133
+#, php-format
+msgid "Maximum %1$d is lower than minimum %2$d, so the maximum was removed."
+msgstr ""
+
+#. translators:%d: remaining stock
+#: includes/class-stock-guard.php:144
+#, php-format
+msgid "Only %d left. You can buy all of the remaining stock."
+msgstr ""
+
+#. translators:1: remaining stock, 2: minimum quantity
+#: includes/class-stock-guard.php:147
+#, php-format
+msgid "Only %1$d left, not enough for the minimum order of %2$d."
+msgstr ""
